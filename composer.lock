@@ -899,6 +899,23 @@
             "time": "2022-10-18T13:19:35+00:00"
         },
         {
+            "name": "custom/vanilla_select_box",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "web/modules/custom/vanilla_select_box",
+                "reference": "8036530de2de8956c98a536000381befed739c25"
+            },
+            "require": {
+                "philippemarcmeyer/vanillaselectbox": "^1.0"
+            },
+            "type": "drupal-custom-module",
+            "description": "Vanilla javascript library for creating select boxes",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
             "name": "defuse/php-encryption",
             "version": "v2.4.0",
             "source": {
@@ -4351,23 +4368,23 @@
                     "sut/libraries/{$name}": [
                         "type:drupal-library"
                     ],
-                    "sut/themes/unish/{$name}": [
-                        "drupal/empty_theme"
-                    ],
-                    "sut/drush/contrib/{$name}": [
-                        "type:drupal-drush"
-                    ],
                     "sut/modules/unish/{$name}": [
                         "drupal/devel"
                     ],
-                    "sut/themes/contrib/{$name}": [
-                        "type:drupal-theme"
+                    "sut/themes/unish/{$name}": [
+                        "drupal/empty_theme"
                     ],
                     "sut/modules/contrib/{$name}": [
                         "type:drupal-module"
                     ],
                     "sut/profiles/contrib/{$name}": [
                         "type:drupal-profile"
+                    ],
+                    "sut/themes/contrib/{$name}": [
+                        "type:drupal-theme"
+                    ],
+                    "sut/drush/contrib/{$name}": [
+                        "type:drupal-drush"
                     ]
                 }
             },
@@ -4428,8 +4445,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-06-06T18:46:18+00:00",
-            "published-time": "2023-06-06T18:49:36+00:00"
+            "time": "2023-06-06T18:46:18+00:00"
         },
         {
             "name": "egulias/email-validator",
@@ -5896,17 +5912,13 @@
         },
         {
             "name": "philippemarcmeyer/vanillaselectbox",
-            "version": "1.0.5",
-            "dist": {
-                "type": "tar",
-                "url": "https://registry.npmjs.org/vanillaselectbox/-/vanillaselectbox-1.0.5.tgz",
-                "reference": "48cf529e62337259759ef686465aef58af464b2f",
-                "shasum": "96ec221fcecb430dbacea7a7bead1cbc1f1eb81d"
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/PhilippeMarcMeyer/vanillaSelectBox.git",
+                "reference": "master"
             },
-            "type": "drupal-library",
-            "license": [
-                "MIT"
-            ]
+            "type": "javascript-library"
         },
         {
             "name": "phpoption/phpoption",
@@ -10854,6 +10866,7 @@
     "aliases": [],
     "minimum-stability": "alpha",
     "stability-flags": {
+        "custom/vanilla_select_box": 20,
         "drupal/addtocal": 10,
         "drupal/advagg": 15,
         "drupal/calendar": 15,
@@ -10868,7 +10881,7 @@
     },
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": {},
-    "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "platform": [],
+    "platform-dev": [],
+    "plugin-api-version": "2.3.0"
 }
