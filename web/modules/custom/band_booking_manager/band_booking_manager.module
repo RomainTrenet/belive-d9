@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the Band Booking Manager module.
+ */
+
+/**
+ * Implements hook_module_implements_alter().
+ */
+function band_booking_manager_module_implements_alter(array &$implementations, $hook) {
+  if ($hook !== 'theme' || !isset($implementations['front_page'])) {
+    return;
+  }
+
+  // Front 1.x still registers a theme function for an unused arrange form.
+  // Keep the hook if a newer version registers other themes or uses Twig.
+  $themes = front_page_theme();
+  if (array_keys($themes) === ['front_page_admin_arrange_form']
+    && ($themes['front_page_admin_arrange_form']['function'] ?? NULL) === 'theme_front_page_admin_arrange_form') {
+    unset($implementations['front_page']);
+  }
+}
