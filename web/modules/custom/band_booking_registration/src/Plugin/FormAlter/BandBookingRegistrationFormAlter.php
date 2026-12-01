@@ -86,7 +86,7 @@ class BandBookingRegistrationFormAlter extends FormAlterBase {
   /**
    * {@inheritdoc}
    */
-  public function formAlter(array &$form, FormStateInterface &$form_state, $form_id) {
+  public function formAlter(array &$form, FormStateInterface $form_state, $form_id) {
     /** @var Registration $registration */
     $registration = $this->currentRouteMatch->getParameter('registration');
 

@@ -75,7 +75,7 @@ class BandBookingBlockRegistrationFormAlter extends FormAlterBase {
   /**
    * {@inheritdoc}
    */
-  public function formAlter(array &$form, FormStateInterface &$form_state, $form_id) {
+  public function formAlter(array &$form, FormStateInterface $form_state, $form_id) {
     // Get registration from form state.
     $storage = $form_state->getStorage();
 
