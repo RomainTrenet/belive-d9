@@ -259,7 +259,7 @@ class RegistrationHelper implements RegistrationHelperInterface {
         $object,
         $message,
         ['registration' => $registrationEntity],
-        ['site' => $site],
+        ['site' => $site, 'registration' => $registrationEntity],
       );
       $mailResult = RegistrationHelper::bookingSendMail($module, $key, $destinationUser, $mail['object'], $mail['message']);
 
